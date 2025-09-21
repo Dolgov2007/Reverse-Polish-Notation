@@ -1,10 +1,6 @@
 # АЛГОРИТМ СОРТИРОВОЧНОЙ СТАНЦИИ
-def algSort(input):
-    # убираем все пробелы (даже если их много подряд)
-    while '   ' in input:
-        if '   ' in input:
-            input = input.replace('   ', '  ')
-    input = input.replace('  ', '').replace(' ', '')
+def toReversePolishNotation(input):
+    input = input.replace(' ', '')
 
     stack = []
     output = []
@@ -44,7 +40,6 @@ def algSort(input):
                 stack.append(c)
 
             # операторы высокого приоритета (*/)
-            # Примечание: за / будем считать целочисоенное деление, т.е. //
             else:
                 if stack[-1] in '+-':
                     stack.append(c)
@@ -64,35 +59,30 @@ def algSort(input):
     return output
 
 # ПОДСЧËТ ПО ОБРАТНОЙ ПОЛЬСКОЙ НОТАЦИИ
-def Polska(input):
+def calculate(input):
     stack = []
     for c in input:
         if c.isdigit():
             stack.append(int(c))
-        elif c == '+':
+        else:
             a = stack.pop()
             b = stack.pop()
-            stack.append(a + b)
-        elif c == '-':
-            a = stack.pop()
-            b = stack.pop()
-            stack.append(b - a)
-        elif c == '*':
-            a = stack.pop()
-            b = stack.pop()
-            stack.append(a * b)
-        elif c == '/':
-            a = stack.pop()
-            b = stack.pop()
-            stack.append(b // a)
+            if c == '+':
+                stack.append(a + b)
+            elif c == '-':
+                stack.append(b - a)
+            elif c == '*':
+                stack.append(a * b)
+            elif c == '/':
+                stack.append(b / a)
 
-    return stack[0]
+    return round(stack[0], 2)
 
 
 print('Введите исходное выражение: ')
 input = input()
 
-a = (algSort(input))
+a = (toReversePolishNotation(input))
 print('Обратная польская нотация: ', a)
 
-print('Значение выражения: ', Polska(a))
+print('Значение выражения: ', calculate(a))
